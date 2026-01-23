@@ -1,0 +1,157 @@
+/* Landscape-optimized layout */
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: #0f0f1a;
+}
+
+.app-container.landscape {
+  flex-direction: row;
+}
+
+/* Sidebars - optimized for landscape horizontal layout */
+.sidebar {
+  background: #1a1a2e;
+  border-color: #2a2a4a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.left-sidebar {
+  width: 200px;
+  min-width: 160px;
+  border-right: 1px solid #2a2a4a;
+}
+
+.right-sidebar {
+  width: 220px;
+  min-width: 180px;
+  border-left: 1px solid #2a2a4a;
+}
+
+/* Main canvas area - maximized for landscape */
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: auto;
+  background: #12121f;
+}
+
+/* Status bar at bottom */
+.status-bar {
+  display: flex;
+  gap: 24px;
+  padding: 8px 16px;
+  background: #1a1a2e;
+  border-top: 1px solid #2a2a4a;
+  font-size: 12px;
+  color: #888;
+}
+
+/* Landscape media queries for responsive adjustments */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .left-sidebar {
+    width: 160px;
+  }
+
+  .right-sidebar {
+    width: 180px;
+  }
+
+  .canvas-wrapper {
+    padding: 8px;
+  }
+
+  .status-bar {
+    padding: 4px 12px;
+    font-size: 11px;
+  }
+}
+
+@media screen and (orientation: landscape) and (min-width: 1200px) {
+  .left-sidebar {
+    width: 240px;
+  }
+
+  .right-sidebar {
+    width: 260px;
+  }
+}
+
+/* Tablet landscape */
+@media screen and (orientation: landscape) and (min-width: 768px) and (max-width: 1024px) {
+  .left-sidebar {
+    width: 180px;
+  }
+
+  .right-sidebar {
+    width: 200px;
+  }
+}
+
+/* Mobile landscape - compact layout */
+@media screen and (orientation: landscape) and (max-width: 767px) {
+  .sidebar {
+    position: absolute;
+    z-index: 100;
+    height: 100%;
+    transition: transform 0.3s ease;
+  }
+
+  .left-sidebar {
+    left: 0;
+    width: 180px;
+  }
+
+  .right-sidebar {
+    right: 0;
+    width: 200px;
+  }
+
+  .left-sidebar.collapsed {
+    transform: translateX(-100%);
+  }
+
+  .right-sidebar.collapsed {
+    transform: translateX(100%);
+  }
+}
+
+/* Portrait fallback - still works but not optimized */
+@media screen and (orientation: portrait) {
+  .app-container.landscape {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    height: auto;
+    width: 100% !important;
+  }
+
+  .left-sidebar {
+    border-right: none;
+    border-bottom: 1px solid #2a2a4a;
+    max-height: 120px;
+    overflow-x: auto;
+  }
+
+  .right-sidebar {
+    border-left: none;
+    border-top: 1px solid #2a2a4a;
+    max-height: 150px;
+  }
+}

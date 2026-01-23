@@ -1,0 +1,174 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #1a1a2e;
+  border-bottom: 1px solid #2a2a4a;
+  flex-wrap: wrap;
+}
+
+.toolbar-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 28px;
+  background: #2a2a4a;
+  margin: 0 4px;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #252540;
+  color: #c0c0c0;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+  background: #303050;
+  color: #fff;
+  border-color: #3a3a5a;
+}
+
+.toolbar-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.toolbar-btn.active {
+  background: #4dabf7;
+  color: #fff;
+  border-color: #4dabf7;
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.toolbar-btn.danger {
+  color: #e74c3c;
+}
+
+.toolbar-btn.danger:hover:not(:disabled) {
+  background: #e74c3c;
+  color: #fff;
+  border-color: #e74c3c;
+}
+
+.btn-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.btn-label {
+  font-size: 12px;
+}
+
+.toolbar-btn.zoom-level {
+  min-width: 60px;
+  justify-content: center;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* Landscape optimizations */
+@media screen and (orientation: landscape) {
+  .toolbar {
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .toolbar-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .btn-icon {
+    font-size: 14px;
+  }
+
+  .toolbar-divider {
+    height: 24px;
+  }
+}
+
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .toolbar {
+    padding: 4px 10px;
+    gap: 4px;
+  }
+
+  .toolbar-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .btn-icon {
+    font-size: 13px;
+  }
+
+  .btn-label {
+    display: none;
+  }
+
+  .toolbar-btn.zoom-level .btn-label {
+    display: inline;
+  }
+
+  .toolbar-divider {
+    height: 20px;
+    margin: 0 2px;
+  }
+}
+
+/* Tablet and larger landscape */
+@media screen and (orientation: landscape) and (min-width: 1024px) {
+  .toolbar {
+    padding: 10px 20px;
+    gap: 10px;
+  }
+
+  .toolbar-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+/* Portrait mode - compact toolbar */
+@media screen and (orientation: portrait) {
+  .toolbar {
+    justify-content: center;
+    padding: 6px 8px;
+  }
+
+  .btn-label {
+    display: none;
+  }
+
+  .toolbar-spacer {
+    display: none;
+  }
+
+  .toolbar-btn {
+    padding: 8px;
+  }
+
+  .toolbar-btn.zoom-level {
+    min-width: 50px;
+  }
+}

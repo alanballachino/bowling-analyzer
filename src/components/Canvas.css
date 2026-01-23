@@ -1,0 +1,84 @@
+.canvas-container {
+  transform-origin: center center;
+  transition: transform 0.1s ease-out;
+}
+
+.design-canvas {
+  display: block;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+  cursor: default;
+}
+
+.design-canvas.dragging {
+  cursor: grabbing;
+}
+
+/* Room objects */
+.room-object {
+  cursor: grab;
+  transition: filter 0.15s ease;
+}
+
+.room-object:hover {
+  filter: brightness(1.1);
+}
+
+.room-object.selected rect:first-child {
+  filter: drop-shadow(0 0 4px rgba(77, 171, 247, 0.5));
+}
+
+.room-object.deletable {
+  cursor: not-allowed;
+}
+
+.room-object.deletable:hover {
+  filter: brightness(0.8) saturate(0.5);
+}
+
+.room-object.deletable:hover rect:first-child {
+  stroke: #e74c3c;
+  stroke-width: 2;
+}
+
+/* Resize handles */
+.resize-handle {
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.15s ease;
+}
+
+.resize-handle:hover {
+  opacity: 1;
+}
+
+/* Grid styling */
+.grid-lines line {
+  pointer-events: none;
+}
+
+/* Touch-friendly styles for mobile landscape */
+@media (hover: none) and (pointer: coarse) {
+  .room-object {
+    /* Larger touch targets */
+  }
+
+  .resize-handle {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+
+/* Landscape-specific canvas adjustments */
+@media screen and (orientation: landscape) {
+  .canvas-container {
+    /* Ensure canvas is well-centered in landscape */
+    margin: auto;
+  }
+}
+
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .design-canvas {
+    max-height: calc(100vh - 100px);
+  }
+}
